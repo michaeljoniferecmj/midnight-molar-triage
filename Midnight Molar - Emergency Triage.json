@@ -1,0 +1,278 @@
+{
+  "name": "Midnight Molar - Emergency Triage",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "emergency-intake",
+        "options": {}
+      },
+      "id": "5bfd75a7-aa0b-4795-9b1f-b40e26625717",
+      "name": "Emergency Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -560,
+        128
+      ],
+      "webhookId": "emergency-intake-webhook-id"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "condition-pain-level",
+              "leftValue": "={{ Number($json.body.painLevel) }}\n",
+              "rightValue": 10,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
+        }
+      },
+      "id": "30528381-1d28-4d36-9dde-8324f88fc091",
+      "name": "Pain Level Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -288,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://discord.com/api/webhooks/1491087010587344936/JNJWsv2P6XR1Q8OYk02D5LLQvP8isQqAdKoHK1ASFlHouFSzEE3gBrHJUwol9coyPNFs",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"content\": \"🚨 **URGENT EMERGENCY TRIAGE** 🚨\\n\\n**Patient:** {{ $json.body.patientName }}\\n**Symptom:** {{ $json.body.symptom }}\\n**Pain Level:** {{ $json.body.painLevel }} / 10\\n**Contact:** [{{ $json.body.contactNumber }}](tel:{{ $json.body.contactNumber }})\\n\\nImmediate callback required.\"\n}\n",
+        "options": {
+          "response": {
+            "response": {}
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "8796cdbb-0e94-47fc-bbbe-676c8b8a6349",
+      "name": "Send Urgent Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1UTAs-wUbJr_km11YMAsr1XxtHX8DFK_I09pjatewBiA",
+          "mode": "list",
+          "cachedResultName": "Midnight Molar - Emergency Triage",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UTAs-wUbJr_km11YMAsr1XxtHX8DFK_I09pjatewBiA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UTAs-wUbJr_km11YMAsr1XxtHX8DFK_I09pjatewBiA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Patient Name": "={{ $json.body.patientName }}",
+            "Contact Number": "={{ $json.body.contactNumber }}",
+            "Symptom": "={{ $json.body.symptom }}",
+            "Pain Level": "={{ $json.body.painLevel }}"
+          },
+          "matchingColumns": [
+            "Patient Name"
+          ],
+          "schema": [
+            {
+              "id": "Patient Name",
+              "displayName": "Patient Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact Number",
+              "displayName": "Contact Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Symptom",
+              "displayName": "Symptom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pain Level",
+              "displayName": "Pain Level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "83740a16-1e15-4a34-a9b0-735e5bf74a90",
+      "name": "Log to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        320,
+        128
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "ZkhuvKVvg6eNnh7H",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Emergency Intake Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "workflow.shuakipie.dev",
+            "user-agent": "curl/8.17.0",
+            "content-length": "167",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "cdn-loop": "cloudflare; loops=1",
+            "cf-connecting-ip": "2405:8d40:4cd0:bd6f:b18b:2158:c3a0:4b2e",
+            "cf-ipcountry": "PH",
+            "cf-ray": "9e89b9294b581b4e-MNL",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-warp-tag-id": "52868366-cae4-43ab-b4bb-225475256965",
+            "connection": "keep-alive",
+            "content-type": "application/json",
+            "x-forwarded-for": "2405:8d40:4cd0:bd6f:b18b:2158:c3a0:4b2e",
+            "x-forwarded-proto": "https"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "patientName": "Sarah Mitchell",
+            "contactNumber": "+1-555-0192",
+            "symptom": "Severe tooth abscess with facial swelling and fever",
+            "painLevel": 9
+          },
+          "webhookUrl": "https://workflow.shuakipie.dev/webhook-test/emergency-intake",
+          "executionMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Emergency Intake Webhook": {
+      "main": [
+        [
+          {
+            "node": "Pain Level Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pain Level Check": {
+      "main": [
+        [
+          {
+            "node": "Send Urgent Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Urgent Alert": {
+      "main": [
+        [
+          {
+            "node": "Log to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "0b11cedc-8d23-445c-a091-dc2640ef445b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "06ad71d9a98c91a0a5507599e47db11cc077dd370cabe0f06676e80d64685435"
+  },
+  "id": "wRAHrk06zY5-I6B641vX7",
+  "tags": [
+    {
+      "updatedAt": "2026-04-07T09:51:05.840Z",
+      "createdAt": "2026-04-07T09:51:05.840Z",
+      "id": "sHQWz9YkIjBdYo1v",
+      "name": "emergency"
+    },
+    {
+      "updatedAt": "2026-04-07T09:51:05.837Z",
+      "createdAt": "2026-04-07T09:51:05.837Z",
+      "id": "n4imifrwAUJEd9dn",
+      "name": "dental"
+    },
+    {
+      "updatedAt": "2026-04-07T09:51:05.842Z",
+      "createdAt": "2026-04-07T09:51:05.842Z",
+      "id": "5WW0PPFEdw30TT6h",
+      "name": "triage"
+    }
+  ]
+}

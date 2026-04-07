@@ -1,0 +1,32 @@
+[
+  {
+    "patientName": "Diana Reyes",
+    "contactNumber": "+1-555-0814",
+    "symptom": "Cracked molar with exposed nerve, sharp pain when biting down",
+    "painLevel": 8
+  },
+  {
+    "patientName": "Tom Andersen",
+    "contactNumber": "+1-555-0263",
+    "symptom": "Dull ache in upper right wisdom tooth area, intermittent discomfort",
+    "painLevel": 7
+  },
+  {
+    "patientName": "Priya Kapoor",
+    "contactNumber": "+1-555-0971",
+    "symptom": "Knocked-out front tooth from fall, bleeding from socket, extreme pain",
+    "painLevel": 10
+  },
+  {
+    "patientName": "Marcus Elliot",
+    "contactNumber": "+1-555-0425",
+    "symptom": "Minor gum irritation around a recent filling, no swelling",
+    "painLevel": 1
+  },
+  {
+    "patientName": "Linda Nakamura",
+    "contactNumber": "+1-555-0638",
+    "symptom": "Periapical abscess on lower premolar with pus drainage and throbbing pain",
+    "painLevel": 8
+  }
+]
